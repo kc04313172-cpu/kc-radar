@@ -10,16 +10,27 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #f3efe9; }
-    iframe { width: 100%; height: 100%; border: none; display: block; }
+    body { display: flex; flex-direction: column; font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
+    /* 上方細條：回 KC Nexus（2026-12-02 新增；手機主畫面 App 開路順後沒有返回鍵） */
+    .bar { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f3efe9; border-bottom: 1px solid #e2d9cc; }
+    .back { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid #d6cdbf; background: #fff; color: #4f6683; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .back:active { background: #eef1f4; }
+    .bar span { font-size: 13px; color: #7a7268; }
+    iframe { flex: 1 1 auto; width: 100%; border: none; display: block; }
   </style>
 </head>
 <body>
   <!-- 配送路順規劃（KC ROUTE）外殼：把 GAS 畫面包在本頁裡，就不會出現 script.google.com 網址與「由 Google Apps Script 使用者建立」橫幅 -->
   <!-- 網址後面的 ?t=…（Nexus 通行證）原封不動交給 KC ROUTE 核對 -->
+  <div class="bar"><a class="back" id="back" href="./">‹ 回 KC Nexus</a><span>配送路順規劃</span></div>
   <iframe id="app" allow="geolocation; clipboard-write"></iframe>
   <script>
     var ROUTE_URL = "https://script.google.com/macros/s/AKfycbwNhLNsuxH8qqB_Tllb-kwlry4B9vdKfxZEtu6qHpMYpTM3bbKVV_IChkokplh2ufn0/exec";
     document.getElementById("app").src = ROUTE_URL + (location.search || "");
+    // 回 KC Nexus：從 Nexus 同一個視窗過來（手機主畫面 App）→ 上一頁；另開分頁 → 直接打開 Nexus 首頁
+    document.getElementById("back").onclick = function (e) {
+      if (history.length > 1 && document.referrer && document.referrer.indexOf(location.origin) === 0) { e.preventDefault(); history.back(); }
+    };
   </script>
 </body>
 </html>
